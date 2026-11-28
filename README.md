@@ -382,10 +382,31 @@ Kompletna architektura CMS złożona z trzech współpracujących usług w izolo
 
 Automatyzacja wdrożeń poprzez zastąpienie statycznych manifestów reużywalnymi pakietami (Charts):
 
+## 📦 Etap: Helm – Menedżer Pakietów i Szablonowanie (`10-helm/`)
+
+Automatyzacja wdrożeń poprzez zastąpienie statycznych manifestów reużywalnymi pakietami (Charts):
+
 * **Zarządzanie gotowymi pakietami:**
-  * Instalacja, aktualizacja (`helm upgrade`), podgląd historii (`helm history`) oraz natychmiastowe wycofywanie zmian (`helm rollback`).
-  * Nadpisywanie domyślnej konfiguracji z poziomu CLI (`--set`) oraz dedykowanych plików wartości (`values.yaml`).
+  * Instalacja, aktualizacja, podgląd historii oraz natychmiastowe wycofywanie zmian do poprzednich rewizji.
+  * Nadpisywanie domyślnej konfiguracji z poziomu CLI (`--set`) oraz dedykowanych plików wartości (`-f values.yaml`).
 * **Własny Chart (`moja-aplikacja`):**
   * Budowa struktury pakietu (`Chart.yaml`, `values.yaml`, `templates/`).
   * Dynamiczne wstrzykiwanie parametrów za pomocą silnika szablonów Go (`{{ .Release.Name }}`, `{{ .Values... }}` oraz `{{- toYaml ... | nindent ... }}`).
   * Uruchomienie wielu odizolowanych środowisk (`app-dev` i `app-prod`) z jednego wspólnego szablonu.
+
+### 🛠️ Ściągawka komend Helm (Cheatsheet)
+
+| Cel | Polecenie |
+| :--- | :--- |
+| **Repozytoria** | `helm repo add <nazwa> <url>` / `helm repo update` |
+| **Podgląd domyślnego `values.yaml`** | `helm show values <repo/chart> > custom-values.yaml` |
+| **Renderowanie YAML na sucho (bez wdrożenia)** | `helm template <release> <sciezka-do-chartu>` |
+| **Walidacja składni Chartu** | `helm lint <sciezka-do-chartu>` |
+| **Generowanie nowego szkieletu Chartu** | `helm create <nazwa-chartu>` |
+| **Instalacja z nadpisaniem parametrów (`--set`)** | `helm install <release> <chart> -n <ns> --create-namespace --set klucz=wartosc` |
+| **Instalacja z własnego pliku konfiguracyjnego** | `helm install <release> <chart> -n <ns> -f custom-values.yaml` |
+| **Lista zainstalowanych wydań (Releases)** | `helm list -n <ns>` (lub `-A` dla wszystkich namespace'ów) |
+| **Aktualizacja wdrożenia (`upgrade`)** | `helm upgrade <release> <chart> -n <ns> --set klucz=nowa_wartosc` |
+| **Historia zmian (rewizji) wydania** | `helm history <release> -n <ns>` |
+| **Cofnięcie wdrożenia do wybranej wersji (`rollback`)** | `helm rollback <release> <numer_rewizji> -n <ns>` |
+| **Całkowite usunięcie wydania z klastra** | `helm uninstall <release> -n <ns>` |
