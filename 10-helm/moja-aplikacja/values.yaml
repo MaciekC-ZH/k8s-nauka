@@ -1,0 +1,20 @@
+replicaCount: 2
+
+image:
+  repository: hashicorp/http-echo
+  tag: "latest"
+
+appMessage: "Witaj z mojego wlasnego Chartu Helma!"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 5678
+
+resources:
+  requests:
+    cpu: "50m"
+    memory: "32Mi"
+  limits:
+    cpu: "150m"
+    memory: "64Mi"

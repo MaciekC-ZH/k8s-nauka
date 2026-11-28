@@ -377,3 +377,15 @@ Kompletna architektura CMS złożona z trzech współpracujących usług w izolo
   * Kontrola gotowości i żywotności za pomocą sond `httpGet`.
 * **Brama Wejściowa (`Ingress`):**
   * Wspólna domena `blog.localhost` obsługująca jednocześnie ruch aplikacji głównej (`/` $\rightarrow$ `wordpress-service`) oraz panelu bazy (`/db` $\rightarrow$ `adminer-service`) przy użyciu `rewrite-target: /$2`.
+
+  ## 📦 Etap: Helm – Menedżer Pakietów i Szablonowanie (`10-helm/`)
+
+Automatyzacja wdrożeń poprzez zastąpienie statycznych manifestów reużywalnymi pakietami (Charts):
+
+* **Zarządzanie gotowymi pakietami:**
+  * Instalacja, aktualizacja (`helm upgrade`), podgląd historii (`helm history`) oraz natychmiastowe wycofywanie zmian (`helm rollback`).
+  * Nadpisywanie domyślnej konfiguracji z poziomu CLI (`--set`) oraz dedykowanych plików wartości (`values.yaml`).
+* **Własny Chart (`moja-aplikacja`):**
+  * Budowa struktury pakietu (`Chart.yaml`, `values.yaml`, `templates/`).
+  * Dynamiczne wstrzykiwanie parametrów za pomocą silnika szablonów Go (`{{ .Release.Name }}`, `{{ .Values... }}` oraz `{{- toYaml ... | nindent ... }}`).
+  * Uruchomienie wielu odizolowanych środowisk (`app-dev` i `app-prod`) z jednego wspólnego szablonu.
