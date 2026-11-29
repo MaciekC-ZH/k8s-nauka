@@ -1,0 +1,7 @@
+environment: "production"
+replicaCount: 3
+appMessage: "Srodowisko PROD (z włączonym Ingressem!)"
+
+ingress:
+  enabled: true
+  host: prod.localhost

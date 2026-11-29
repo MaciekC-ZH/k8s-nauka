@@ -2,6 +2,8 @@ apiVersion: v1
 kind: Service
 metadata:
   name: {{ .Release.Name }}-service
+  labels:
+    {{- include "moja-aplikacja.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}
   selector:

@@ -1,0 +1,3 @@
+environment: "development"
+replicaCount: 1
+appMessage: "Srodowisko DEV (bez Ingressa)"
