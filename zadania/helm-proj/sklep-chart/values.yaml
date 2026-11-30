@@ -1,0 +1,50 @@
+environment: "base"
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: nginx
+    tag: "alpine"
+    resources:
+      requests:
+        cpu: "50m"
+        memory: "32Mi"
+      limits:
+        cpu: "150m"
+        memory: "64Mi"
+
+backend:
+  replicaCount: 1
+  image:
+    repository: hashicorp/http-echo
+    tag: "latest"
+  appMessage: "Witaj w API Sklepu"
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "32Mi"
+    limits:
+      cpu: "150m"
+      memory: "64Mi"
+
+database:
+  replicaCount: 1
+  image:
+    repository: postgres
+    tag: "15-alpine"
+  dbName: "sklep_db"
+  dbUser: "sklep_admin"
+  dbPassword: "TajneHaslo2026!"
+  storageSize: "1Gi"
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "250m"
+      memory: "256Mi"
+
+ingress:
+  enabled: false
+  className: nginx
+  host: sklep.localhost
