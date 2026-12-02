@@ -410,3 +410,8 @@ Automatyzacja wdrożeń poprzez zastąpienie statycznych manifestów reużywalny
 | **Historia zmian (rewizji) wydania** | `helm history <release> -n <ns>` |
 | **Cofnięcie wdrożenia do wybranej wersji (`rollback`)** | `helm rollback <release> <numer_rewizji> -n <ns>` |
 | **Całkowite usunięcie wydania z klastra** | `helm uninstall <release> -n <ns>` |
+
+* **Zaawansowane szablonowanie (Helm Level 2):**
+  * Centralizacja powtarzalnych etykiet i metadanych w pliku pomocniczym `templates/_helpers.tpl` z użyciem `{{- define ... }}` oraz `{{- include ... | nindent ... }}`.
+  * Warunkowe tworzenie zasobów (np. opcjonalny `Ingress`) za pomocą bloków `{{- if .Values.ingress.enabled }} ... {{- end }}`.
+  * Zarządzanie wieloma środowiskami poprzez dedykowane pliki profili konfiguracyjnych (`values-dev.yaml` oraz `values-prod.yaml`) podawane flagą `-f`.
