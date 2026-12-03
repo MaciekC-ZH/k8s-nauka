@@ -58,7 +58,7 @@ spec:
             tcpSocket:
               port: 5432
             initialDelaySeconds: 5
-            periodSeconds: 5
+            periodSeconds: 5  
           livenessProbe:
             tcpSocket:
               port: 5432

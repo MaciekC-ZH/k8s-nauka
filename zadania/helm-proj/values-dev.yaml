@@ -1,0 +1,9 @@
+environment: "dev"
+frontend:
+  replicaCount: 1
+backend:
+  replicaCount: 1
+database: 
+  storageSize: "512Mi"
+ingress: 
+  enabled: false

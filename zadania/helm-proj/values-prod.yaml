@@ -1,0 +1,10 @@
+environment: "prod"
+frontend:
+  replicaCount: 2
+backend:
+  replicaCount: 2
+database:
+  storageSize: "2Gi"
+ingress:
+  enabled: true
+  host: "sklep-prod.localhost"
