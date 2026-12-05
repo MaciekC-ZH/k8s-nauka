@@ -1,0 +1,15 @@
+# Ustawiamy czytelne hasło logowania do Grafany
+grafana:
+  adminPassword: "admin"
+  service:
+    type: ClusterIP
+
+# Wyłączamy monitoring wewnętrznych składników control-plane, niedostępnych w lokalnych klastrach
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false

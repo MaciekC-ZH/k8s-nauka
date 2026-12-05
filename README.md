@@ -415,3 +415,9 @@ Automatyzacja wdrożeń poprzez zastąpienie statycznych manifestów reużywalny
   * Centralizacja powtarzalnych etykiet i metadanych w pliku pomocniczym `templates/_helpers.tpl` z użyciem `{{- define ... }}` oraz `{{- include ... | nindent ... }}`.
   * Warunkowe tworzenie zasobów (np. opcjonalny `Ingress`) za pomocą bloków `{{- if .Values.ingress.enabled }} ... {{- end }}`.
   * Zarządzanie wieloma środowiskami poprzez dedykowane pliki profili konfiguracyjnych (`values-dev.yaml` oraz `values-prod.yaml`) podawane flagą `-f`.
+
+  * **Moduł 12: Observability — diagnostyka i monitoring (`12-observability/`):**
+  * Wdrożenie `metrics-server` oraz diagnostyka zużycia zasobów (`kubectl top nodes/pods`) i zdarzeń klastra (`kubectl get events`), wraz z symulacją przekroczenia limitów pamięci RAM (`OOMKilled` w `01-oom-test.yaml`).
+  * Instalacja i konfiguracja pełnego stosu monitoringu (`kube-prometheus-stack`: Prometheus, Grafana, Node Exporter, kube-state-metrics) za pomocą Helm z niestandardowym plikiem wartości (`values-monitoring.yaml`).
+
+  Oficjalne przejście na rozwijanie Homelabu i wykorzystywanie zdobytej wiedzy w praktyce!
